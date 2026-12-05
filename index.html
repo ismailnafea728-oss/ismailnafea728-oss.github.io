@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ismail Nafea — Graphic Designer</title>
+<meta name="description" content="Ismail Nafea — graphic designer working on key visuals, social media design, photo manipulation and print.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070a; --bg2:#0e0e12; --line:#22222a; --ink:#f6f4f0;
+    --muted:#9b9ba6; --accent:#f5a524; --max:1320px; --pad:clamp(18px,4vw,54px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+    font-family:"Archivo",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  ::selection{background:var(--accent);color:#111}
+
+  .prog{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:100;transition:width .08s linear}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(7,7,10,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+  .brand{display:flex;align-items:center;gap:2px;font-weight:800;letter-spacing:-.01em;font-size:16px}
+  .brand span{color:var(--accent)}
+  nav{display:flex;gap:30px;font-size:13px;letter-spacing:.04em;color:#b9b9c2}
+  nav a{position:relative;padding:6px 0}
+  nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .35s cubic-bezier(.2,.8,.2,1)}
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after{right:0}
+  .avail{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9a9b3}
+  .avail b{width:7px;height:7px;border-radius:50%;background:#3fd07a;box-shadow:0 0 0 4px rgba(63,208,122,.15);display:block;animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(63,208,122,0)}}
+  @media(max-width:1040px){nav{gap:20px;font-size:12.5px}nav a[href="#print"]{display:none}}
+  @media(max-width:820px){.avail{display:none}nav a[href="#about"],nav a[href="#clients"],nav a[href="#print"],nav a[href="#social"]{display:none}nav{gap:20px}}
+  @media(max-width:420px){.bar{height:64px}.brand{font-size:15px}nav{font-size:12px;gap:16px}}
+
+  /* hero */
+  .hero{position:relative;padding:clamp(96px,14vw,170px) 0 clamp(30px,5vw,60px)}
+  .hero::before{content:"";position:absolute;top:-10%;right:-10%;width:60vw;height:60vw;max-width:900px;max-height:900px;
+    background:radial-gradient(circle,rgba(245,165,36,.14),transparent 62%);filter:blur(20px);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(26px,5vw,70px);align-items:end;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:#b9b9c2;border:1px solid var(--line);border-radius:999px;padding:7px 15px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+  h1{font-size:clamp(52px,10.5vw,132px);line-height:.88;letter-spacing:-.045em;margin:20px 0 0;font-weight:900}
+  h1 em{font-style:normal;color:var(--accent)}
+  .role{font-size:clamp(14px,2vw,20px);color:#e8e6e1;margin:18px 0 0;letter-spacing:.01em}
+  .role b{color:var(--accent);font-weight:600}
+  .lead{font-size:clamp(15px,1.5vw,17px);color:#b6b6c0;max-width:52ch;margin:18px 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:14.5px;border:1px solid var(--line);transition:.25s}
+  .btn--primary{background:var(--accent);color:#151515;border-color:var(--accent)}
+  .btn--primary:hover{box-shadow:0 14px 40px rgba(245,165,36,.3);transform:translateY(-2px)}
+  .btn--ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .portrait{position:relative;width:fit-content;max-width:100%;margin-left:auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);transform-style:preserve-3d;background:#121216}
+  .portrait img{display:block;width:auto;max-width:100%;max-height:min(74vh,720px);transition:filter .6s}
+  .portrait:hover img{filter:brightness(1.05)}
+  .portrait figcaption{position:absolute;left:12px;right:12px;bottom:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#ececef;background:rgba(7,7,10,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:9px 12px}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.portrait{margin:0;max-width:100%}}
+
+  /* marquee */
+  .marquee{border-block:1px solid var(--line);padding:15px 0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#c2c2cb;white-space:nowrap}
+  .track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.85}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* section head */
+  .sec{padding:clamp(60px,9vw,120px) 0 0}
+  .sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:clamp(20px,3vw,34px);margin-bottom:clamp(28px,4vw,52px)}
+  .sec-num{font-size:clamp(46px,7vw,92px);line-height:.8;font-weight:900;color:transparent;-webkit-text-stroke:1.4px rgba(245,243,239,.32);letter-spacing:-.03em}
+  .sec-head h2{font-size:clamp(30px,5.4vw,64px);line-height:.95;letter-spacing:-.035em;margin:0;font-weight:800}
+  .sec-head p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:52ch}
+  .sec-meta{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:10px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);padding-bottom:clamp(30px,4vw,60px)}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+  .about-grid > div > p{color:#bdbdc7;font-size:15.5px;margin:0 0 16px;max-width:58ch}
+  .exp{list-style:none;margin:12px 0 0;padding:0}
+  .exp li{display:grid;grid-template-columns:1.1fr .9fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .exp li b{font-weight:600}
+  .exp li span{color:var(--muted);font-size:13px}
+  .exp li em{font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+  .tool{font-size:12.5px;color:#dcdce3;border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+  .tool:hover{border-color:var(--accent);color:var(--accent)}
+  .tool b{color:var(--accent);font-weight:700;font-size:11px}
+  .links{display:grid;grid-template-columns:1fr;gap:12px}
+  .link{border:1px solid var(--line);border-radius:13px;padding:16px 18px;transition:.25s;display:block}
+  .link:hover{border-color:var(--accent);background:rgba(245,165,36,.05);transform:translateY(-2px)}
+  .link small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+  .link b{font-weight:600;font-size:15px;word-break:break-word}
+
+  /* clients */
+  .clients{padding:clamp(46px,7vw,84px) 0;border-top:1px solid var(--line)}
+  .clients h2{font-size:clamp(22px,3.4vw,34px);letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+  .clients p{color:var(--muted);font-size:14px;margin:0 0 28px}
+  .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,2.8vw,40px);align-items:center}
+  .logos img{width:100%;height:auto;max-height:76px;object-fit:contain;opacity:.88;transition:opacity .25s,transform .25s}
+  .logos img:hover{opacity:1;transform:translateY(-3px)}
+  @media(max-width:900px){.logos{grid-template-columns:repeat(3,1fr);gap:24px}.logos img{max-height:56px}}
+
+  /* full-bleed key visuals */
+  .kvband{border-top:1px solid var(--line);padding:clamp(22px,3vw,40px) 0}
+  .kvband:first-of-type{border-top:0}
+  .kvmedia{position:relative;overflow:hidden;border-radius:14px;background:#0b0b0e}
+  .kvmedia img{width:100%;height:auto;display:block;transition:filter .5s ease}
+  .kvmedia:hover img{filter:brightness(1.04)}
+  .kvrow{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:20px}
+  .kvrow .idx{font-size:12px;letter-spacing:.2em;color:var(--accent);min-width:44px}
+  .kvrow .title{flex:1 1 320px;min-width:250px}
+  .kvrow h3{font-size:clamp(22px,3.2vw,38px);letter-spacing:-.025em;margin:0;font-weight:700;line-height:1.05}
+  .kvrow .meta{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px;display:block}
+  .kvrow p{flex:1 1 300px;color:#a9a9b4;font-size:14px;margin:0;max-width:44ch}
+  .kvrow .client{font-size:12px;color:#dcdce3;border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap}
+
+  /* social */
+  .client-block{padding:clamp(26px,3.6vw,48px) 0;border-top:1px solid var(--line)}
+  .client-block:first-of-type{border-top:0;padding-top:0}
+  .cb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+  .cb-head h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.025em;margin:0;font-weight:700}
+  .cb-head .meta{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .cb-head p{color:#a9a9b4;font-size:14px;margin:10px 0 0;max-width:56ch}
+  .count-pill{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap}
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px)}
+  .posts.cols-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.posts{grid-template-columns:repeat(2,1fr)}.posts.cols-2{grid-template-columns:repeat(2,1fr)}}
+  .post{position:relative;border-radius:12px;overflow:hidden;background:#0b0b0e;margin:0;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .5s,filter .4s;transition-delay:calc(var(--i,0) * 22ms)}
+  .post img{width:100%;height:auto;display:block}
+  .posts:hover .post:not(:hover){filter:brightness(.6) saturate(.85)}
+  .post:hover{transform:translateY(-12px) scale(1.03) rotate(-.5deg);box-shadow:0 26px 60px rgba(0,0,0,.65);z-index:3;transition-delay:0ms}
+  .post::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.07);border-radius:12px;pointer-events:none}
+
+  /* print */
+  .printrow{border-top:1px solid var(--line);padding:clamp(22px,3vw,40px) 0}
+  .printrow:first-of-type{border-top:0;padding-top:0}
+  .printhead{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+  .printhead .idx{font-size:12px;letter-spacing:.2em;color:var(--accent)}
+  .printhead h3{font-size:clamp(17px,2vw,21px);letter-spacing:-.01em;margin:0;font-weight:600}
+  .printhead .pmeta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .printshot{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#0b0b0e}
+  .printshot img{width:100%;height:auto;display:block;transition:filter .5s}
+  .printshot:hover img{filter:brightness(1.04)}
+
+  /* contact */
+  .contact{padding:clamp(64px,10vw,130px) 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;bottom:-40%;left:-10%;width:70vw;height:70vw;max-width:800px;max-height:800px;
+    background:radial-gradient(circle,rgba(245,165,36,.10),transparent 60%);pointer-events:none}
+  .contact h2{font-size:clamp(38px,8vw,96px);line-height:.9;letter-spacing:-.045em;margin:20px 0 0;font-weight:900}
+  .contact p{color:#a9a9b4;margin:20px 0 34px;max-width:48ch;font-size:15px}
+  .contact .links{grid-template-columns:repeat(3,1fr);max-width:900px}
+  @media(max-width:760px){.contact .links{grid-template-columns:1fr}}
+  footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .lb{position:fixed;inset:0;z-index:120;background:rgba(4,4,6,.96);display:none;align-items:center;justify-content:center;
+    padding:clamp(12px,3vw,40px);cursor:zoom-out;backdrop-filter:blur(6px)}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .lb .x{position:absolute;top:18px;right:22px;font-size:26px;color:#fff;opacity:.8}
+  .printshot img,.kvmedia img,.post img{cursor:zoom-in}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.18s}
+
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .track{animation:none}
+    html{scroll-behavior:auto}
+    .post:hover,.link:hover,.btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Ismail&nbsp;Nafea<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#clients">Clients</a>
+      <a href="#kv">Work</a>
+      <a href="#social">Social</a>
+      <a href="#print">Print</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="avail"><b></b> Available for work</div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> Portfolio — 2026</span>
+        <h1>Ismail<br>Nafea<em>.</em></h1>
+        <p class="role">Graphic designer — <b>key visuals</b>, social media &amp; print</p>
+        <p class="lead">Two years designing campaigns and product visuals for brands in logistics, food and sports — Arabic typography, image composition and a consistent visual direction.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#kv">See the work</a>
+          <a class="btn btn--ghost" href="mailto:Ismal.Nafea728@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <figure class="portrait" data-tilt>
+        <img src="img/art/portrait.jpg" alt="Portrait of Ismail Nafea" width="760" height="1195">
+        <figcaption>Egypt · Remote</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="track">
+      <span>Key Visuals</span><span>Social Media</span><span>Print Design</span><span>Photo Manipulation</span><span>Arabic Typography</span><span>Campaigns</span>
+      <span>Key Visuals</span><span>Social Media</span><span>Print Design</span><span>Photo Manipulation</span><span>Arabic Typography</span><span>Campaigns</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div style="display:flex;gap:clamp(16px,3vw,34px);align-items:flex-start">
+          <span class="sec-num">01</span>
+          <div>
+            <h2>About me</h2>
+            <p>Two years designing for brands in shipping and logistics, food, sports and retail.</p>
+          </div>
+        </div>
+        <span class="sec-meta">Egypt · Remote</span>
+      </div>
+      <div class="about-grid">
+        <div class="rv">
+          <p>I design campaign visuals and daily content for brands in shipping and logistics, food, sports and retail. That means key visuals for launches and events, social media grids that stay consistent week after week, and print pieces from business cards and receipts to billboards and team uniforms.</p>
+          <p>Most of my work is bilingual: Arabic headlines sit with Latin type in the same layout, so the design has to hold both. I build the composition around the product first, then the message on top of it.</p>
+          <ul class="exp">
+            <li><b>Waslat Group</b> <span>Turkey · Remote</span> <em>2026 — Present</em></li>
+            <li><b>raccoon</b> <span>Egypt · Remote</span> <em>2026 — Present</em></li>
+            <li><b>ApeXswift</b> <span>Turkey · Remote</span> <em>2026</em></li>
+            <li><b>OSHOT</b> <span>Jordan · Remote</span> <em>2026</em></li>
+            <li><b>Reachy</b> <span>Egypt · Remote</span> <em>2025 — 2026</em></li>
+            <li><b>Freelance</b> <span>Egypt</span> <em>2024 — 2025</em></li>
+          </ul>
+        </div>
+        <div class="rv d1">
+          <div class="tools">
+            <span class="tool"><b>Ps</b> Photoshop</span>
+            <span class="tool"><b>Ai</b> Illustrator</span>
+            <span class="tool"><b>Fg</b> Figma</span>
+            <span class="tool"><b>Pr</b> Premiere Pro</span>
+            <span class="tool"><b>Ae</b> After Effects</span>
+            <span class="tool"><b>AI</b> AI tools</span>
+          </div>
+          <div class="links">
+            <a class="link" href="mailto:Ismal.Nafea728@gmail.com"><small>Email</small><b>Ismal.Nafea728@gmail.com</b></a>
+            <a class="link" href="tel:+201066254983"><small>Phone</small><b>+20 106 625 4983</b></a>
+            <a class="link" href="https://behance.net/ismailnafea0" target="_blank" rel="noopener"><small>Behance</small><b>behance.net/ismailnafea0</b></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients" class="clients">
+    <div class="wrap">
+      <h2 class="rv">Clients &amp; brands</h2>
+      <p class="rv">Some of the brands I have designed for.</p>
+      <div class="logos rv d1"><img loading="lazy" src="img/hq/logos/l0.png" alt="Client logo" width="303" height="185"><img loading="lazy" src="img/hq/logos/l1.png" alt="Client logo" width="184" height="185"><img loading="lazy" src="img/hq/logos/l2.png" alt="Client logo" width="143" height="185"><img loading="lazy" src="img/hq/logos/l3.png" alt="Client logo" width="187" height="185"><img loading="lazy" src="img/hq/logos/l4.png" alt="Client logo" width="267" height="185"><img loading="lazy" src="img/hq/logos/l5.png" alt="Client logo" width="247" height="185"><img loading="lazy" src="img/hq/logos/l6.png" alt="Client logo" width="175" height="148"><img loading="lazy" src="img/hq/logos/l7.png" alt="Client logo" width="312" height="148"><img loading="lazy" src="img/hq/logos/l8.png" alt="Client logo" width="225" height="148"><img loading="lazy" src="img/hq/logos/l9.png" alt="Client logo" width="181" height="148"><img loading="lazy" src="img/hq/logos/l10.png" alt="Client logo" width="283" height="148"><img loading="lazy" src="img/hq/logos/l11.png" alt="Client logo" width="274" height="170"><img loading="lazy" src="img/hq/logos/l12.png" alt="Client logo" width="181" height="170"><img loading="lazy" src="img/hq/logos/l13.png" alt="Client logo" width="175" height="170"><img loading="lazy" src="img/hq/logos/l14.png" alt="Client logo" width="159" height="170"><img loading="lazy" src="img/hq/logos/l15.png" alt="Client logo" width="283" height="170"></div>
+    </div>
+  </section>
+
+  <!-- KEY VISUALS -->
+  <section class="sec" id="kv">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div style="display:flex;gap:clamp(16px,3vw,34px);align-items:flex-start">
+          <span class="sec-num">02</span>
+          <div>
+            <h2>Key visuals</h2>
+            <p>Campaign artwork and product imagery built around a single headline: concept, composition and grading.</p>
+          </div>
+        </div>
+        <span class="sec-meta">6 projects</span>
+      </div>
+            <article class="kvband rv">
+        <div class="kvmedia"><img loading="lazy" src="img/art/kv5.jpg" alt="Police Club Swimming" width="2047" height="1150"></div>
+        <div class="kvrow">
+          <span class="idx">01</span>
+          <div class="title"><h3>Police Club Swimming</h3><span class="meta">Campaign Key Visual</span></div>
+          <p>A dramatic underwater swimmer scene drives the composition, with deep blue pool tones and stadium light rays. The headline links unseen work beneath the surface to podium success.</p>
+          <span class="client">Police Club</span>
+        </div>
+      </article>
+      <article class="kvband rv">
+        <div class="kvmedia"><img loading="lazy" src="img/art/kv6.jpg" alt="Road Hero" width="2047" height="1152"></div>
+        <div class="kvrow">
+          <span class="idx">02</span>
+          <div class="title"><h3>Road Hero</h3><span class="meta">Campaign Key Visual</span></div>
+          <p>A white SUV in an open, sunlit space surrounded by tyres and service equipment, with the logo and hotline set into the scene.</p>
+          <span class="client">RoadHero</span>
+        </div>
+      </article>
+      <article class="kvband rv">
+        <div class="kvmedia"><img loading="lazy" src="img/art/kv7.jpg" alt="Frozen Harvest Event" width="2045" height="1132"></div>
+        <div class="kvrow">
+          <span class="idx">03</span>
+          <div class="title"><h3>Frozen Harvest Event</h3><span class="meta">Corporate Key Visual</span></div>
+          <p>Trust in product quality: a representative holds an “ALL VERIFIED” certificate toward the camera while the headline states the promise directly.</p>
+          <span class="client">Frozen Harvest</span>
+        </div>
+      </article>
+      <article class="kvband rv">
+        <div class="kvmedia"><img loading="lazy" src="img/art/kv8.jpg" alt="Photo Manipulation" width="1551" height="1164"></div>
+        <div class="kvrow">
+          <span class="idx">04</span>
+          <div class="title"><h3>Photo Manipulation</h3><span class="meta">Composite Artwork</span></div>
+          <p>A night street-court basketball scene rebuilt with fire and lava effects, ember particles and neon colour grading.</p>
+          <span class="client">Personal work</span>
+        </div>
+      </article>
+      <article class="kvband rv">
+        <div class="kvmedia"><img loading="lazy" src="img/art/kv9.jpg" alt="Spider-Man 2" width="1551" height="873"></div>
+        <div class="kvrow">
+          <span class="idx">05</span>
+          <div class="title"><h3>Spider-Man 2</h3><span class="meta">Fan Art Composite</span></div>
+          <p>Unofficial fan-art poster concept: Spider-Man clinging to a glass tower beside a burning high-rise, cinematic night grading with ember and explosion effects.</p>
+          <span class="client">Fan art</span>
+        </div>
+      </article>
+      <article class="kvband rv">
+        <div class="kvmedia"><img loading="lazy" src="img/art/kv10.jpg" alt="Vitrac" width="1551" height="1133"></div>
+        <div class="kvrow">
+          <span class="idx">06</span>
+          <div class="title"><h3>Vitrac</h3><span class="meta">Product Key Visual</span></div>
+          <p>A Vitrac jam jar staged on a stone in a lush landscape, surrounded by fresh figs.</p>
+          <span class="client">Vitrac</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="sec" id="social">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div style="display:flex;gap:clamp(16px,3vw,34px);align-items:flex-start">
+          <span class="sec-num">03</span>
+          <div>
+            <h2>Social media</h2>
+            <p>Account grids designed post by post — move the cursor over any piece and it lifts.</p>
+          </div>
+        </div>
+        <span class="sec-meta">6 accounts</span>
+      </div>
+            <article class="client-block rv">
+        <div class="cb-head">
+          <div><span class="meta">Shipping &amp; Logistics · Social media design</span><h3>Waslat Group</h3><p>Shipping and logistics campaign posts built on the brand’s purple container world and bold Arabic headlines promising safe delivery.</p></div>
+          <span class="count-pill">6 posts</span>
+        </div>
+        <div class="posts" data-tilt="soft"><figure class="post"><img loading="lazy" src="img/art/soc12_0.jpg" alt="Waslat Group design 1" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc12_1.jpg" alt="Waslat Group design 2" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc12_2.jpg" alt="Waslat Group design 3" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc12_3.jpg" alt="Waslat Group design 4" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc12_4.jpg" alt="Waslat Group design 5" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc12_5.jpg" alt="Waslat Group design 6" width="522" height="653"></figure></div>
+      </article>
+      <article class="client-block rv">
+        <div class="cb-head">
+          <div><span class="meta">Social media designs</span><h3>Private Coach</h3><p>Motivational posts for a private swim coach, shot on the pool deck with direct Arabic lines about booking the time that suits you.</p></div>
+          <span class="count-pill">6 posts</span>
+        </div>
+        <div class="posts" data-tilt="soft"><figure class="post"><img loading="lazy" src="img/art/soc14_0.jpg" alt="Private Coach design 1" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc14_1.jpg" alt="Private Coach design 2" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc14_2.jpg" alt="Private Coach design 3" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc14_3.jpg" alt="Private Coach design 4" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc14_4.jpg" alt="Private Coach design 5" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc14_5.jpg" alt="Private Coach design 6" width="522" height="653"></figure></div>
+      </article>
+      <article class="client-block rv">
+        <div class="cb-head">
+          <div><span class="meta">Social media designs</span><h3>Sky Gymnastics Academy</h3><p>Encouragement posts for a kids gymnastics academy, pairing training photography with playful Arabic typography.</p></div>
+          <span class="count-pill">6 posts</span>
+        </div>
+        <div class="posts" data-tilt="soft"><figure class="post"><img loading="lazy" src="img/art/soc15_0.jpg" alt="Sky Gymnastics Academy design 1" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc15_1.jpg" alt="Sky Gymnastics Academy design 2" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc15_2.jpg" alt="Sky Gymnastics Academy design 3" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc15_3.jpg" alt="Sky Gymnastics Academy design 4" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc15_4.jpg" alt="Sky Gymnastics Academy design 5" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc15_5.jpg" alt="Sky Gymnastics Academy design 6" width="522" height="653"></figure></div>
+      </article>
+      <article class="client-block rv">
+        <div class="cb-head">
+          <div><span class="meta">Social media design</span><h3>SMSM Swim Academy</h3><p>Family-focused posts for a swim academy, built on poolside photography of mothers and kids with soft Arabic lettering.</p></div>
+          <span class="count-pill">6 posts</span>
+        </div>
+        <div class="posts" data-tilt="soft"><figure class="post"><img loading="lazy" src="img/art/soc19_0.jpg" alt="SMSM Swim Academy design 1" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc19_1.jpg" alt="SMSM Swim Academy design 2" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc19_2.jpg" alt="SMSM Swim Academy design 3" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc19_3.jpg" alt="SMSM Swim Academy design 4" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc19_4.jpg" alt="SMSM Swim Academy design 5" width="522" height="653"></figure><figure class="post"><img loading="lazy" src="img/art/soc19_5.jpg" alt="SMSM Swim Academy design 6" width="522" height="653"></figure></div>
+      </article>
+      <article class="client-block rv">
+        <div class="cb-head">
+          <div><span class="meta">Social media designs</span><h3>raccoon</h3><p>Sports marketing designs built on a bold purple system, stadium scenes and playful Arabic headlines.</p></div>
+          <span class="count-pill">6 posts</span>
+        </div>
+        <div class="posts" data-tilt="soft"><figure class="post"><img loading="lazy" src="img/art/soc26_0.jpg" alt="raccoon design 1" width="522" height="652"></figure><figure class="post"><img loading="lazy" src="img/art/soc26_1.jpg" alt="raccoon design 2" width="522" height="652"></figure><figure class="post"><img loading="lazy" src="img/art/soc26_2.jpg" alt="raccoon design 3" width="522" height="652"></figure><figure class="post"><img loading="lazy" src="img/art/soc26_3.jpg" alt="raccoon design 4" width="522" height="652"></figure><figure class="post"><img loading="lazy" src="img/art/soc26_4.jpg" alt="raccoon design 5" width="522" height="652"></figure><figure class="post"><img loading="lazy" src="img/art/soc26_5.jpg" alt="raccoon design 6" width="522" height="652"></figure></div>
+      </article>
+      <article class="client-block rv">
+        <div class="cb-head">
+          <div><span class="meta">Social media designs</span><h3>Burger King</h3><p>Fiery orange food promo posts with Arabic offer copy, flame and smoke effects, and bold price callouts.</p></div>
+          <span class="count-pill">4 posts</span>
+        </div>
+        <div class="posts cols-2" data-tilt="soft"><figure class="post"><img loading="lazy" src="img/art/soc27_0.jpg" alt="Burger King design 1" width="521" height="521"></figure><figure class="post"><img loading="lazy" src="img/art/soc27_1.jpg" alt="Burger King design 2" width="521" height="521"></figure><figure class="post"><img loading="lazy" src="img/art/soc27_2.jpg" alt="Burger King design 3" width="521" height="521"></figure><figure class="post"><img loading="lazy" src="img/art/soc27_3.jpg" alt="Burger King design 4" width="521" height="521"></figure></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRINT -->
+  <section class="sec" id="print">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div style="display:flex;gap:clamp(16px,3vw,34px);align-items:flex-start">
+          <span class="sec-num">04</span>
+          <div>
+            <h2>Print</h2>
+            <p>Stationery, apparel, outdoor and identity — the same language taken off the screen.</p>
+          </div>
+        </div>
+        <span class="sec-meta">8 pieces</span>
+      </div>
+            <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">01</span>
+          <span class="pmeta">Print · Apparel</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page32.jpg" alt="T-Shirt Design — Nile Garden" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">02</span>
+          <span class="pmeta">Print · Apparel</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page33.jpg" alt="T-Shirt Design — Nile Garden (black)" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">03</span>
+          <span class="pmeta">Print · Stationery</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page34.jpg" alt="Delivery Receipt — Waslat" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">04</span>
+          <span class="pmeta">Print · Stationery</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page35.jpg" alt="Receipt Voucher — Marshal Aldhhbyt" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">05</span>
+          <span class="pmeta">Print · Branding</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page36.jpg" alt="Business Card — Mohamed Saber" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">06</span>
+          <span class="pmeta">Print · Outdoor</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page37.jpg" alt="Billboard — Maktabat Asmaa" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">07</span>
+          <span class="pmeta">Print · Real estate</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page38.jpg" alt="Billboard — Mutamimon" width="1900" height="1068"></div>
+      </article>
+      <article class="printrow rv">
+        <div class="printhead">
+          <span class="idx">08</span>
+          <span class="pmeta">Print · Identity</span>
+        </div>
+        <div class="printshot"><img loading="lazy" src="img/art/page39.jpg" alt="ID Card — Raccoon Agency" width="1900" height="1068"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="eyebrow rv"><i></i> Open for freelance &amp; full-time</span>
+      <h2 class="rv d1">Let’s work<br>together.</h2>
+      <p class="rv d2">Send me a brief, a reference, or just the idea — I’ll come back with a direction.</p>
+      <div class="links rv d2">
+        <a class="link" href="mailto:Ismal.Nafea728@gmail.com"><small>Email</small><b>Ismal.Nafea728@gmail.com</b></a>
+        <a class="link" href="tel:+201066254983"><small>Phone</small><b>+20 106 625 4983</b></a>
+        <a class="link" href="https://behance.net/ismailnafea0" target="_blank" rel="noopener"><small>Behance</small><b>behance.net/ismailnafea0</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ismail Nafea — Graphic Designer</span>
+  <span>Portfolio</span>
+</footer>
+
+<div class="lb" id="lb"><span class="x">×</span><img alt=""></div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var hdr = document.getElementById('hdr'), prog = document.getElementById('prog');
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if (y > 16) hdr.classList.add('solid'); else hdr.classList.remove('solid');
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+    }, {rootMargin:'0px 0px -6% 0px', threshold:.05});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  if (fine && !reduce){
+    var el=null, raf=null, tx=0, ty=0, cx=0, cy=0;
+    function loop(){
+      cx += (tx-cx)*.12; cy += (ty-cy)*.12;
+      el.style.transform = 'perspective(1000px) rotateX('+cx.toFixed(2)+'deg) rotateY('+cy.toFixed(2)+'deg)';
+      if (Math.abs(tx-cx)>.02 || Math.abs(ty-cy)>.02) raf = requestAnimationFrame(loop);
+      else { raf=null; if(!tx && !ty) el.style.transform=''; }
+    }
+    function start(){ if(!raf) raf = requestAnimationFrame(loop); }
+    document.querySelectorAll('[data-tilt]').forEach(function(node){
+      var soft = node.dataset.tilt === 'soft';
+      var ax = soft?2.4:6, ay = soft?3.2:8;
+      node.addEventListener('pointermove', function(e){
+        el=node; var r=node.getBoundingClientRect();
+        tx = (((e.clientY-r.top)/r.height)-.5)*-ax;
+        ty = (((e.clientX-r.left)/r.width)-.5)*ay;
+        start();
+      });
+      node.addEventListener('pointerleave', function(){ el=node; tx=0; ty=0; start(); });
+    });
+  }
+
+  var lb=document.getElementById('lb'), lbImg=lb&&lb.querySelector('img');
+  if(lbImg){
+  document.querySelectorAll('.printshot img,.kvmedia img,.post img').forEach(function(img){
+    img.addEventListener('click', function(){ lbImg.src=img.src; lbImg.alt=img.alt||''; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('on'); lbImg.src=''; });
+  }
+  addEventListener('keydown', function(e){ if(e.key==='Escape'){ lb.classList.remove('on'); lbImg.src=''; } });
+
+  document.querySelectorAll('.posts').forEach(function(grid){
+    [].slice.call(grid.children).forEach(function(p,i){ p.style.setProperty('--i', i); });
+  });
+})();
+</script>
+</body>
+</html>
